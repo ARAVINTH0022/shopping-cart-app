@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeShop. | My Cart</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Razorpay Checkout SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">MeShop.</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="shop.html" class="nav-item">Shop</a>
+                <a href="cart.html" class="nav-item active">My Cart <span id="cart-count-badge" class="cart-badge">0</span></a>
+                <a href="profile.html" class="nav-item">Profile</a>
+                <a href="login.html" id="nav-login-btn" class="nav-item btn-link">Login</a>
+                <a href="signup.html" id="nav-signup-btn" class="nav-item btn-link highlight">Signup</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="cart-wrapper">
+        <h2 class="cart-title"><i class="fa-solid fa-cart-shopping"></i> My Shopping Cart</h2>
+
+        <main class="cart-layout">
+            <!-- Cart Items List -->
+            <section class="cart-items-section">
+                <div id="cart-items-container" class="cart-items-list">
+                    <p class="empty-cart-msg">Your cart is currently empty. <a href="shop.html">Browse products</a></p>
+                </div>
+            </section>
+
+            <!-- Order Checkout Summary -->
+            <aside class="checkout-summary-card">
+                <h3>Order Summary</h3>
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <span>$<span id="subtotal-amount">0.00</span></span>
+                </div>
+                <div class="summary-line">
+                    <span>Shipping:</span>
+                    <span class="free-shipping">FREE</span>
+                </div>
+                <div class="summary-line total-line">
+                    <span>Total Amount:</span>
+                    <span>$<span id="total-amount">0.00</span></span>
+                </div>
+
+                <button id="checkout-btn" class="btn-checkout" onclick="handleCheckout()">
+                    <i class="fa-solid fa-credit-card"></i> Proceed to Checkout
+                </button>
+            </aside>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 MeShop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

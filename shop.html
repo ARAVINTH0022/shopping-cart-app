@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MeShop. | Shop Products</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">MeShop.</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item">Home</a>
+                <a href="shop.html" class="nav-item active">Shop</a>
+                <a href="cart.html" class="nav-item">My Cart <span id="cart-count-badge" class="cart-badge">0</span></a>
+                <a href="profile.html" class="nav-item">Profile</a>
+                <a href="login.html" id="nav-login-btn" class="nav-item btn-link">Login</a>
+                <a href="signup.html" id="nav-signup-btn" class="nav-item btn-link highlight">Signup</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="shop-wrapper">
+        <!-- TOP SEARCH BAR & CATEGORY TABS -->
+        <header class="shop-header">
+            <div class="shop-search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Search products by title..." oninput="applyFilters()" />
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="setCategoryFilter('all', this)">All</button>
+                <button class="tab-btn" onclick="setCategoryFilter('men\'s clothing', this)">Men's Clothing</button>
+                <button class="tab-btn" onclick="setCategoryFilter('women\'s clothing', this)">Women's Clothing</button>
+                <button class="tab-btn" onclick="setCategoryFilter('jewelery', this)">Jewelry</button>
+                <button class="tab-btn" onclick="setCategoryFilter('electronics', this)">Electronics</button>
+            </div>
+        </header>
+
+        <!-- MAIN SHOP LAYOUT (SIDEBAR + PRODUCTS GRID) -->
+        <main class="shop-layout">
+            
+            <!-- SIDEBAR FILTERS -->
+            <aside class="sidebar-filters">
+                <h3><i class="fa-solid fa-filter"></i> Filters</h3>
+                
+                <!-- Color Checkboxes -->
+                <div class="filter-group">
+                    <h4>Color</h4>
+                    <label class="checkbox-label"><input type="checkbox" class="color-filter" value="red" onchange="applyFilters()"> Red</label>
+                    <label class="checkbox-label"><input type="checkbox" class="color-filter" value="blue" onchange="applyFilters()"> Blue</label>
+                    <label class="checkbox-label"><input type="checkbox" class="color-filter" value="green" onchange="applyFilters()"> Green</label>
+                    <label class="checkbox-label"><input type="checkbox" class="color-filter" value="black" onchange="applyFilters()"> Black</label>
+                    <label class="checkbox-label"><input type="checkbox" class="color-filter" value="white" onchange="applyFilters()"> White</label>
+                </div>
+
+                <!-- Price Slider Filter -->
+                <div class="filter-group">
+                    <h4>Price Range ($0 - $<span id="price-value">1000</span>)</h4>
+                    <input type="range" id="price-range" min="0" max="1000" value="1000" step="10" oninput="updatePriceSlider(this.value)" />
+                </div>
+
+                <!-- Rating Filter -->
+                <div class="filter-group">
+                    <h4>Rating</h4>
+                    <label class="checkbox-label"><input type="checkbox" class="rating-filter" value="4" onchange="applyFilters()"> 4★ & above</label>
+                    <label class="checkbox-label"><input type="checkbox" class="rating-filter" value="3" onchange="applyFilters()"> 3★ & above</label>
+                </div>
+
+                <!-- Sort By Selector -->
+                <div class="filter-group">
+                    <h4>Sort By</h4>
+                    <select id="sort-select" onchange="applyFilters()">
+                        <option value="default">Default</option>
+                        <option value="price-low-high">Price: Low to High</option>
+                        <option value="price-high-low">Price: High to Low</option>
+                        <option value="rating-high-low">Rating: High to Low</option>
+                    </select>
+                </div>
+            </aside>
+
+            <!-- PRODUCTS GRID CONTAINER -->
+            <section class="products-container">
+                <div id="products-grid" class="products-grid">
+                    <p class="loading-text"><i class="fa-solid fa-spinner fa-spin"></i> Loading FakeStore API Products...</p>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2026 MeShop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

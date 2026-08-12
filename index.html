@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MeShop - Online Shopping Platform for Apparel, Electronics, and Jewelry.">
+    <title>MeShop. | Home</title>
+    <!-- FontAwesome & Google Fonts Inter -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="brand-logo">MeShop.</a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-item active">Home</a>
+                <a href="shop.html" class="nav-item">Shop</a>
+                <a href="cart.html" class="nav-item">My Cart <span id="cart-count-badge" class="cart-badge">0</span></a>
+                <a href="profile.html" class="nav-item">Profile</a>
+                <a href="login.html" id="nav-login-btn" class="nav-item btn-link">Login</a>
+                <a href="signup.html" id="nav-signup-btn" class="nav-item btn-link highlight">Signup</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <span class="hero-tagline">NEW COLLECTION 2026</span>
+                <h1>Discover the Future of Shopping</h1>
+                <p>Browse top-rated apparel, electronics, and luxury jewelry at unbeatable prices.</p>
+                <div class="hero-buttons">
+                    <a href="shop.html" class="btn-primary">Shop Now <i class="fa-solid fa-arrow-right"></i></a>
+                    <a href="login.html" class="btn-secondary">Login to Account</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED CATEGORIES -->
+        <section class="categories-section">
+            <h2 class="section-title">Explore Featured Categories</h2>
+            <div class="categories-grid">
+                <a href="shop.html?category=men's clothing" class="category-card">
+                    <i class="fa-solid fa-shirt"></i>
+                    <h3>Men's Clothing</h3>
+                </a>
+                <a href="shop.html?category=women's clothing" class="category-card">
+                    <i class="fa-solid fa-person-dress"></i>
+                    <h3>Women's Clothing</h3>
+                </a>
+                <a href="shop.html?category=jewelery" class="category-card">
+                    <i class="fa-solid fa-gem"></i>
+                    <h3>Jewelry</h3>
+                </a>
+                <a href="shop.html?category=electronics" class="category-card">
+                    <i class="fa-solid fa-laptop"></i>
+                    <h3>Electronics</h3>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 MeShop. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
